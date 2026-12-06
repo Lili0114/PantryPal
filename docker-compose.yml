@@ -1,0 +1,51 @@
+name: pantrypal
+services:
+  database:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pantrypal}
+      POSTGRES_USER: ${POSTGRES_USER:-pantrypal}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-development-only}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/api.Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Kitchen: Host=database;Database=${POSTGRES_DB:-pantrypal};Username=${POSTGRES_USER:-pantrypal};Password=${POSTGRES_PASSWORD:-local-development-only}
+      Database__AutoMigrate: "true"
+      DataProtection__Path: /app/keys
+      AI__Provider: ${AI__Provider:-Disabled}
+      AI__Model: ${AI__Model:-}
+      AI__ApiKey: ${AI__ApiKey:-}
+    volumes:
+      - data_protection:/app/keys
+    ports:
+      - "127.0.0.1:5050:8080"
+    depends_on:
+      database:
+        condition: service_healthy
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/web.Dockerfile
+    ports:
+      - "127.0.0.1:4200:80"
+    depends_on:
+      - api
+    healthcheck:
+      test: [CMD, wget, --quiet, --spider, http://127.0.0.1/health]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 15s
+volumes:
+  postgres_data:
+  data_protection:

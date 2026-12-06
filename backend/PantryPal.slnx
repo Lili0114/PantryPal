@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="PantryPal.API/PantryPal.API.csproj" />
+  <Project Path="PantryPal.Application/PantryPal.Application.csproj" />
+  <Project Path="PantryPal.Domain/PantryPal.Domain.csproj" />
+  <Project Path="PantryPal.Infrastructure/PantryPal.Infrastructure.csproj" />
+  <Project Path="PantryPal.Tests/PantryPal.Tests.csproj" />
+</Solution>

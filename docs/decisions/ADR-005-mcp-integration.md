@@ -1,0 +1,3 @@
+# ADR 005 — Separate, read-only MCP adapter
+
+**Status: accepted.** An official-SDK TypeScript stdio server connects only to loopback PantryPal APIs. Revocable 30-day read-only tokens are hashed at rest; the backend rejects token-based mutations. It never reads the database directly. Tools and resources reuse backend calculations. Write tools are deferred until a user-bound, single-use server-side proposal confirmation flow exists; a model-supplied confirmation boolean is insufficient. External clients are never configured automatically, since a cloud client may transmit returned data externally.

@@ -1,0 +1,3 @@
+# ADR 002 — AI is optional and behind a contract
+
+**Status: accepted.** Application code depends on `IAIProvider`, not provider SDKs. Small typed HTTP adapters support OpenAI Responses and Gemini generateContent; both are fixture-tested. Disabled is the default. Read-only tools keep safety independent of prompt compliance. Structured recipe results are proposals that ordinary validated APIs save only after human review. No vector database, orchestration framework, automatic provider fallback, or external API call is required for core features. Provider keys and model IDs remain backend configuration.

@@ -1,0 +1,3 @@
+# ADR 004 — PostgreSQL and EF migrations
+
+**Status: accepted.** Related recipes, plans, inventory and history benefit from relational constraints and transactions. PostgreSQL provides decimal quantities, calendar dates, UUIDs and advisory transaction locks. EF migrations are the schema source of truth, including Identity tables, owner indexes and positive-quantity constraints. Real PostgreSQL integration tests validate concurrency and ownership rather than relying on an in-memory provider. Native development uses an isolated project-local cluster; Docker is an alternative, not a dependency for this machine.

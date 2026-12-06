@@ -1,0 +1,18 @@
+name: pantrypal-release-check
+services:
+  database:
+    environment:
+      POSTGRES_DB: pantrypal_release_tests
+      POSTGRES_USER: pantrypal
+      POSTGRES_PASSWORD: local-development-only
+  api:
+    environment:
+      ConnectionStrings__Kitchen: Host=database;Database=pantrypal_release_tests;Username=pantrypal;Password=local-development-only
+      AI__Provider: Disabled
+      AI__Model: ""
+      AI__ApiKey: ""
+    ports: !override
+      - "127.0.0.1:15050:8080"
+  web:
+    ports: !override
+      - "127.0.0.1:14200:80"

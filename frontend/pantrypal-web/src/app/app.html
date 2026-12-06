@@ -1,0 +1,35 @@
+@if (auth.user(); as user) {
+  <a class="skip-link" href="#main">Skip to content</a>
+  @if (mobileMenu()) { <button class="sidebar-scrim" aria-label="Close navigation" (click)="mobileMenu.set(false)"></button> }
+  <aside class="sidebar" [class.open]="mobileMenu()">
+    <a class="brand" routerLink="/dashboard" (click)="mobileMenu.set(false)"><span class="brand-mark"><pp-icon name="leaf" /></span>Pantry<span>Pal</span><span class="brand-dot">.</span></a>
+    <p class="sidebar-caption">A little less waste.<br>A lot more possibility.</p>
+    <span class="nav-section">MY KITCHEN</span>
+    <nav aria-label="Main navigation">
+      @for (item of nav; track item.path) {
+        <a [routerLink]="'/' + item.path" routerLinkActive="active" (click)="mobileMenu.set(false)"><pp-icon [name]="item.icon" />{{ item.label }}
+          @if (item.path === 'pantry' && store.dashboard()?.expiringSoon) { <span class="nav-count">{{ store.dashboard()?.expiringSoon }}</span> }
+        </a>
+      }
+      <span class="nav-section">A HELPING HAND</span>
+      <a routerLink="/assistant" routerLinkActive="active" (click)="mobileMenu.set(false)"><pp-icon name="sparkle" />Kitchen assistant<span class="tiny-tag">AI</span></a>
+      <a routerLink="/scan" routerLinkActive="active" (click)="mobileMenu.set(false)"><pp-icon name="scan" />Scan groceries</a>
+      <a routerLink="/insights" routerLinkActive="active" (click)="mobileMenu.set(false)"><pp-icon name="chart" />Kitchen insights</a>
+    </nav>
+    <div class="sidebar-note"><pp-icon name="leaf" /><strong>Small habits. Big difference.</strong><p>Make the most of what you have, one meal at a time.</p></div>
+    <a class="settings-link" routerLink="/settings" routerLinkActive="active" (click)="mobileMenu.set(false)"><pp-icon name="settings" />Settings</a>
+    <div class="profile"><span class="avatar">{{ user.displayName.charAt(0).toUpperCase() }}</span><div><strong>{{ user.displayName }}</strong><span>Your personal kitchen</span></div><button class="icon-button" aria-label="Sign out" (click)="logout()"><pp-icon name="logout" /></button></div>
+  </aside>
+}
+  <div [class.workspace]="auth.user()">
+    @if (auth.user(); as user) {
+    <header class="topbar"><div class="topbar-left"><button class="icon-button mobile-toggle" aria-label="Open navigation" (click)="mobileMenu.set(true)"><pp-icon name="menu" /></button><span class="breadcrumb">My kitchen <span>/</span> <strong>Made for everyday</strong></span></div><div class="topbar-right"><span class="local-badge"><span></span> {{ store.ai()?.enabled ? 'Local app · cloud AI on' : 'Local & private' }}</span><span class="topbar-date">{{ date | date:'EEE, MMM d' }}</span><span class="avatar small">{{ user.displayName.charAt(0).toUpperCase() }}</span></div></header>
+    }
+    <main id="main" tabindex="-1" [class.auth-main]="!auth.user()">
+      @if (store.error()) { <div class="alert error" role="alert"><pp-icon name="warning" /><span>{{ store.error() }}</span><button class="text-button" (click)="store.reload()">Retry</button><button class="icon-button" aria-label="Dismiss error" (click)="store.error.set('')"><pp-icon name="close" /></button></div> }
+      @if (store.loading()) { <div class="loading-bar" role="progressbar" aria-label="Loading kitchen"></div> }
+      <router-outlet />
+      @if (auth.user()) { <footer class="page-footer"><span><pp-icon name="leaf" />A thoughtful kitchen starts with what you have.</span><span>PantryPal · Made for home</span></footer> }
+    </main>
+  </div>
+@if (store.notice()) { <div class="toast" role="status"><pp-icon name="check" />{{ store.notice() }}</div> }

@@ -1,0 +1,9 @@
+{
+  "name": "pantrypal-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "tsc", "start": "node dist/server.js", "test": "vitest run" },
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.25.1", "zod": "^4.6.6" },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "~6.0.0", "vitest": "^4.0.0" }
+}
